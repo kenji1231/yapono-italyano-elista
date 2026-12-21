@@ -1,0 +1,5 @@
+node_modules/
+.hallmark/shots/
+scripts/verify-*.mjs
+scripts/serve.mjs
+package-lock.json

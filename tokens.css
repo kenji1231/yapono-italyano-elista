@@ -1,0 +1,111 @@
+:root {
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.4375rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.375rem;
+  --text-display-s: clamp(1.85rem, 3vw + 0.75rem, 3rem);
+  --text-display: clamp(2rem, 3.6vw + 0.8rem, 3.65rem);
+  --text-section: clamp(1.75rem, 2.2vw + 1rem, 2.85rem);
+  --text-title: clamp(1.0625rem, 0.45vw + 0.95rem, 1.3125rem);
+  --text-lead: clamp(1rem, 0.3vw + 0.95rem, 1.1875rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  --container: 1400px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --section-gap-s: 120px;
+  --section-gap: 136px;
+  --section-gap-l: 168px;
+  --banner-height: 72px;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  --color-paper: oklch(95.4% 0.015 78);
+  --color-paper-2: oklch(91.8% 0.021 75);
+  --color-paper-3: oklch(87.2% 0.028 72);
+  --color-surface-card: oklch(97.4% 0.01 80);
+
+  --color-ink: oklch(20.5% 0.022 42);
+  --color-ink-2: oklch(30.5% 0.024 44);
+  --color-muted: oklch(43.5% 0.022 46);
+  --color-rule: oklch(80.5% 0.026 70);
+  --color-rule-strong: oklch(62% 0.028 58);
+
+  --color-accent: oklch(47.5% 0.158 27);
+  --color-accent-hover: oklch(42.5% 0.155 27);
+  --color-accent-soft: oklch(90.5% 0.036 30);
+  --color-accent-ink: oklch(97.8% 0.008 80);
+
+  --color-basil: oklch(43.5% 0.108 148);
+  --color-basil-soft: oklch(91.2% 0.034 148);
+  --color-basil-ink: oklch(97.8% 0.008 148);
+
+  --color-oak: oklch(20.8% 0.022 42);
+  --color-oak-2: oklch(26.4% 0.025 42);
+  --color-oak-rule: oklch(35.5% 0.025 44);
+  --color-oak-ink: oklch(95.4% 0.014 78);
+  --color-oak-muted: oklch(79% 0.02 72);
+  --color-lamp-gold: oklch(76% 0.14 78);
+
+  --color-focus: oklch(43.5% 0.155 27);
+  --color-error: oklch(47% 0.175 26);
+  --color-success: oklch(43.5% 0.108 148);
+  --color-backdrop: oklch(16% 0.02 40 / 0.58);
+  --color-shadow: oklch(20% 0.02 42 / 0.12);
+
+  /* Anatomy isometric figure tokens (warm stone & lacquer terracotta) */
+  --anatomy-paper: oklch(94.2% 0.018 76);
+  --anatomy-face: oklch(97.2% 0.012 78);
+  --anatomy-top: oklch(97.5% 0.01 78);
+  --anatomy-shade-0: oklch(80.5% 0.028 68);
+  --anatomy-shade-1: oklch(85.2% 0.024 72);
+  --anatomy-shade-2: oklch(89.5% 0.02 75);
+  --anatomy-shade-3: oklch(93.2% 0.016 77);
+  --anatomy-lit-top: oklch(91.5% 0.055 48);
+  --anatomy-lit-shade: oklch(76.5% 0.095 36);
+  --anatomy-hi: oklch(23% 0.024 42);
+  --anatomy-mid: oklch(47% 0.024 48);
+  --anatomy-lo: oklch(64% 0.024 58);
+  --anatomy-faint: oklch(77% 0.022 68);
+  --anatomy-lit: oklch(47.5% 0.158 27);
+  --anatomy-halo: oklch(55% 0.03 55);
+  --anatomy-dot: oklch(26% 0.024 42);
+
+  --font-display: "Unbounded", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Golos Text", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-body);
+
+  --radius-card: 12px;
+  --radius-inner: 8px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --shadow-card: 0 12px 32px -12px var(--color-shadow);
+  --tracking-display: -0.025em;
+}

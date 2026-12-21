@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Японо-Итальяно в Элисте: полное меню роллов и пиццы 30-50 см с доставкой до 02:00</title>
+  <meta name="description" content="Кафе и ночная доставка «Японо-Итальяно» в Элисте (9-й мкр, 29Б, Аллея на Ступу). 72 вида пиццы от 30 до 50 см, 78 роллов, 12 сетов до 2 кг, паста, WOK и Том Ям. Бесплатная доставка по микрорайонам от 1000 ₽.">
+  <meta name="theme-color" content="#efe6d6">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Японо-Итальяно (Элиста): пицца до 50 см, роллы и сеты до 02:00">
+  <meta property="og:description" content="Полное меню из 10 разделов с честным расчётом доставки по микрорайонам Элисты, Троицкому и Вознесеновке.">
+  <meta property="og:image" content="assets/photos/hero-table.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Японо-Итальяно",
+    "description": "Кафе и служба доставки японской, итальянской и паназиатской кухни в Элисте: 72 пиццы 30-50 см, 78 роллов, 12 сетов, паста, WOK и супы.",
+    "image": [
+      "assets/photos/hero-table.jpg",
+      "assets/photos/rolls-baked.jpg",
+      "assets/photos/interior-booths.jpg"
+    ],
+    "telephone": "+7-906-176-13-73",
+    "priceRange": "₽₽",
+    "servesCuisine": ["Японская кухня", "Итальянская кухня", "Пицца", "Суши и роллы", "Паназиатская кухня"],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "9-й микрорайон, 29Б, стр. 9 (Аллея на Ступу)",
+      "addressLocality": "Элиста",
+      "addressRegion": "Республика Калмыкия",
+      "postalCode": "358014",
+      "addressCountry": "RU"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 46.3125,
+      "longitude": 44.2858
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "10:00",
+        "closes": "23:59"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "description": "Служба доставки",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "09:30",
+        "closes": "02:00"
+      }
+    ],
+    "sameAs": [
+      "https://vk.ru/yapono_italyano_elista08",
+      "https://2gis.ru/ehlista/firm/70000001028569624"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link">
+        <img src="assets/photos/logo.jpg" alt="Эмблема кафе Японо-Итальяно" width="44" height="44" class="brand-logo">
+        <span class="brand-text">
+          <span class="brand-name">Японо-Итальяно</span>
+          <span class="brand-place">Элиста, 9-й мкр, 29Б</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Разделы сайта">
+        <a href="#menu-workbench" class="nav-link">Полное меню</a>
+        <a href="#oven-station" class="nav-link">3D-пицца в печи</a>
+        <a href="#hall-alley" class="nav-link">Зал на Аллее</a>
+        <a href="#delivery-zones" class="nav-link">Доставка и телефоны</a>
+      </nav>
+
+      <div class="header-actions">
+        <span id="live-hours-chip" class="hours-status" role="status">Доставка до 02:00</span>
+        <button type="button" class="btn-cart-nav" data-open-cart aria-label="Открыть заказ">
+          <span id="nav-cart-sum">Заказ</span>
+          <span id="nav-cart-count" class="cart-badge num">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO: Заголовок <=7 слов, одно предложение <=12 слов, действия и живой расчёт района Элисты -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">Роллы и пицца до 50 см в Элисте</h1>
+          <p class="hero-lede">Готовим на Аллее на Ступу и привозим в термосумках до двух ночи.</p>
+
+          <div class="hero-actions">
+            <a href="#menu-workbench" class="btn-primary">Открыть меню</a>
+            <a href="tel:+79061761373" class="btn-secondary">Позвонить: 8 (906) 176-13-73</a>
+          </div>
+
+          <div class="district-strip">
+            <label for="hero-zone-select" class="district-label">Проверьте бесплатную доставку в ваш район:</label>
+            <div class="district-select-row">
+              <select id="hero-zone-select" class="field-select" data-zone-select>
+                <option value="vostok">Восток, 2, 6-9 мкр (от 1 000 ₽)</option>
+                <option value="city">Другие районы Элисты (от 1 200 ₽)</option>
+                <option value="suburb">Троицкое и Вознесеновка (от 3 500 ₽)</option>
+                <option value="pickup29">Самовывоз: 9-й мкр, 29Б (Аллея)</option>
+                <option value="pickup21">Самовывоз: 9-й мкр, 21</option>
+              </select>
+            </div>
+            <p id="zone-live-summary" class="district-summary" role="status">Восток и 2, 6, 7, 8, 9 мкр: бесплатно от 1 000 ₽, при меньшей сумме доставка 70 ₽.</p>
+          </div>
+        </div>
+
+        <figure class="hero-media">
+          <div class="hero-picture-frame">
+            <picture>
+              <source type="image/webp" srcset="assets/web/roll-chopsticks-640.webp 640w, assets/web/roll-chopsticks-1200.webp 1200w" sizes="(max-width: 1024px) 94vw, 620px">
+              <img src="assets/photos/roll-chopsticks.jpg" alt="Стол в кафе Японо-Итальяно: суп Том Ям с рисом, салат Цезарь, роллы в сырной обёртке и тирамису" width="1200" height="900" fetchpriority="high" class="hero-img">
+            </picture>
+          </div>
+          <figcaption class="hero-caption">Живой стол в зале на 9-м микрорайоне, 29Б: Том Ям с рисом, Цезарь, роллы и тирамису.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. ПОЛНОЕ МЕНЮ (все 10 листов официального меню ВК: 220+ реальных блюд) -->
+    <section id="menu-workbench" class="menu-section">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <h2 class="section-title">Все десять листов кухни в одном меню</h2>
+            <p class="section-sub">Выбирайте диаметр пиццы от 30 до 50 см и начинку роллов прямо в карточке блюда.</p>
+          </div>
+
+          <div class="search-box">
+            <label for="menu-search-input" class="visually-hidden">Поиск блюда или ингредиента</label>
+            <input id="menu-search-input" type="search" class="field-input search-input" placeholder="Найти: угорь, сорренто, том ям, песто…">
+            <button type="button" id="menu-search-clear" class="search-clear-btn" hidden>Сбросить</button>
+          </div>
+        </div>
+
+        <div class="category-rail-wrap">
+          <div id="menu-category-tabs" class="category-tabs" role="tablist" aria-label="Категории меню"></div>
+        </div>
+
+        <div id="menu-subfilters" class="subfilters-wrap"></div>
+
+        <div class="active-cat-bar">
+          <h3 id="menu-active-heading" class="active-cat-heading">Хиты и акции</h3>
+          <span id="menu-active-note" class="active-cat-note">Главные блюда и акции дня</span>
+        </div>
+
+        <div id="menu-items-grid" class="menu-grid">
+          <noscript>
+            <p>Для интерактивной фильтрации включите JavaScript или закажите любое из 220 блюд по телефону <a href="tel:+79061761373">+7 (906) 176-13-73</a>: 72 вида пиццы (30 см за 450 ₽, 35 см за 550 ₽, 40 см за 650 ₽, 50 см за 1090 ₽), 78 видов роллов (390-450 ₽), 12 сетов (1190-2950 ₽), супы, паста, WOK и бургеры.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ИНТЕРАКТИВНАЯ 3D-ПИЦЦА НА THREE.JS: вращение 360°, 5 этапов приготовления и 3 рецепта -->
+    <section id="oven-station" class="iso-section">
+      <div class="container iso-layout">
+        <div class="iso-copy">
+          <h2 class="section-title">Покрутите пиццу в 3D и посмотрите сборку</h2>
+          <p class="section-sub">Вращайте пиццу пальцем или мышкой на 360°, переключайте 5 этапов приготовления и сравните калибр от 30 до 50 см прямо на лопате.</p>
+
+          <div class="pizza-3d-control-block">
+            <span class="filter-group-caption">Рецепт на лопате:</span>
+            <div class="iso-controls" role="group" aria-label="Выбор рецепта 3D-пиццы">
+              <button type="button" class="size-chip is-active" data-3d-recipe="sorrento" aria-pressed="true">Сорренто</button>
+              <button type="button" class="size-chip" data-3d-recipe="pepperoni" aria-pressed="false">Пепперони</button>
+              <button type="button" class="size-chip" data-3d-recipe="fourcheese" aria-pressed="false">4 Сыра</button>
+            </div>
+          </div>
+
+          <div class="pizza-3d-control-block">
+            <span class="filter-group-caption">Этапы приготовления:</span>
+            <div class="iso-controls" role="group" aria-label="Этапы приготовления пиццы">
+              <button type="button" class="sub-chip" data-3d-step="1" aria-pressed="false">1. Тесто</button>
+              <button type="button" class="sub-chip" data-3d-step="2" aria-pressed="false">2. Соус</button>
+              <button type="button" class="sub-chip" data-3d-step="3" aria-pressed="false">3. Сыр</button>
+              <button type="button" class="sub-chip" data-3d-step="4" aria-pressed="false">4. Начинка</button>
+              <button type="button" class="sub-chip is-active" data-3d-step="5" aria-pressed="true">5. Печь 340 °C</button>
+            </div>
+          </div>
+
+          <div class="pizza-3d-control-block">
+            <span class="filter-group-caption">Диаметр и вес:</span>
+            <div class="iso-controls" role="group" aria-label="Калибр пиццы">
+              <button type="button" class="sub-chip" data-iso-btn="30" aria-pressed="false">30 см (500 г)</button>
+              <button type="button" class="sub-chip" data-iso-btn="35" aria-pressed="false">35 см (700 г)</button>
+              <button type="button" class="sub-chip is-active" data-iso-btn="40" aria-pressed="true">40 см (1 000 г)</button>
+              <button type="button" class="sub-chip" data-iso-btn="50" aria-pressed="false">50 см (1 500 г)</button>
+            </div>
+          </div>
+
+          <p id="iso-live-readout" class="iso-readout num" role="status">Пицца «Сорренто»: диаметр 40 см, вес 1000 г, цена 650 ₽</p>
+
+          <div class="hero-actions">
+            <button type="button" id="pizza-3d-play-btn" class="btn-secondary">Показать приготовление</button>
+            <button type="button" id="iso-pick-pizza-btn" class="btn-primary">Добавить «Сорренто» 40 см за 650 ₽</button>
+          </div>
+        </div>
+
+        <div class="iso-stage-frame pizza-3d-frame">
+          <div class="iso-frame-bar">
+            <span>Вращайте пальцем или мышкой (360°)</span>
+            <div class="pizza-3d-cam-bar">
+              <button type="button" id="pizza-3d-cam-angle" class="cam-chip">Сбоку</button>
+              <button type="button" id="pizza-3d-cam-top" class="cam-chip">Сверху</button>
+              <button type="button" id="pizza-3d-autorotate" class="cam-chip is-active" aria-pressed="true">Авто</button>
+            </div>
+          </div>
+          <div id="pizza-3d-canvas-wrap" class="pizza-3d-canvas-wrap"></div>
+          <div class="pizza-3d-stage-caption">
+            <strong id="pizza-3d-stage-title">Этап 5 из 5: запекание на камне при 340 °C</strong>
+            <p id="pizza-3d-stage-desc">Бортик подрумянивается с лёгким леопардовым подпалом, сыр пузырится, и пицца уходит в термосумку.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ЗАЛ НА АЛЛЕЕ НА СТУПУ (Тёмный дуб, реальные фото зала с плакатом 東京 ロマ) -->
+    <section id="hall-alley" class="hall-section">
+      <div class="container hall-grid">
+        <div class="hall-copy">
+          <h2 class="section-title">Токио и Рим под тёплым светом на Аллее на Ступу</h2>
+          <p class="hall-lead">В зале на 9-м микрорайоне, 29Б мягкие диваны, тёмные дубовые столы и подача на керамике прямо из-под ножа с 10:00 до полуночи. Вход удобен с детской коляской, а заказ навынос собираем без ожидания курьера.</p>
+
+          <div class="hall-facts">
+            <div>
+              <div class="hall-fact-num num">10:00 до 00:00</div>
+              <p class="hall-fact-text">Ежедневная работа зала на Аллее на Ступу для семейных обедов и вечерних встреч</p>
+            </div>
+            <div>
+              <div class="hall-fact-num num">09:30 до 02:00</div>
+              <p class="hall-fact-text">Собственная ночная доставка горячих сковородок, пиццы и сетов в термосумках</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hall-photos">
+          <figure class="hall-figure">
+            <picture>
+              <source type="image/webp" srcset="assets/web/interior-booths-640.webp 640w, assets/web/interior-booths-1200.webp 1200w" sizes="(max-width: 768px) 46vw, 320px">
+              <img src="assets/photos/interior-booths.jpg" alt="Интерьер зала Японо-Итальяно в Элисте с постером Токио-Рим и мягкими диванами" loading="lazy" width="640" height="853">
+            </picture>
+          </figure>
+          <figure class="hall-figure">
+            <picture>
+              <source type="image/webp" srcset="assets/web/interior-hall-640.webp 640w, assets/web/interior-hall-1200.webp 1200w" sizes="(max-width: 768px) 46vw, 320px">
+              <img src="assets/photos/interior-hall.jpg" alt="Тёплый золотой купольный светильник над столиками в зале Японо-Итальяно" loading="lazy" width="640" height="853">
+            </picture>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. УСЛОВИЯ ДОСТАВКИ ПО РАЙОНАМ ЭЛИСТЫ И ПРЯМАЯ СВЯЗЬ -->
+    <section id="delivery-zones" class="delivery-section">
+      <div class="container delivery-grid">
+        <div>
+          <h2 class="section-title">Честные пороги доставки по Элисте и пригороду</h2>
+          <p class="section-sub">Никаких скрытых сборов: стоимость зависит только от вашего микрорайона, а коробка для пиццы (30 ₽) сразу видна в расчёте.</p>
+
+          <div class="zones-ledger">
+            <div class="zone-row">
+              <div class="zone-name">Восток и 2, 6, 7, 8, 9 микрорайоны</div>
+              <div class="zone-rule num">Бесплатно от 1 000 ₽ (до 1 000 ₽: 70 ₽)</div>
+            </div>
+            <div class="zone-row">
+              <div class="zone-name">Центр и остальные районы Элисты</div>
+              <div class="zone-rule num">Бесплатно при заказе по кухне от 1 200 ₽</div>
+            </div>
+            <div class="zone-row">
+              <div class="zone-name">с. Троицкое и с. Вознесеновка</div>
+              <div class="zone-rule num">Мин. заказ 2 800 ₽, от 3 500 ₽ бесплатно (до 3 500 ₽: 300 ₽)</div>
+            </div>
+            <div class="zone-row">
+              <div class="zone-name">Самовывоз: 9-й мкр, 29Б (Аллея на Ступу) и 9-й мкр, 21</div>
+              <div class="zone-rule">Готовность 20-30 минут, забираете без ожидания курьера</div>
+            </div>
+            <div class="zone-row">
+              <div class="zone-name">Способы оплаты</div>
+              <div class="zone-rule">Наличными, банковской картой, переводом, «Плати частями»</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="contact-panel" aria-label="Телефоны и адреса кафе">
+          <h3 class="drawer-title">Связаться с оператором в один тап</h3>
+          <p class="dish-desc">Соберите заказ на сайте, чтобы не диктовать состав по памяти, или позвоните напрямую на любую свободную линию:</p>
+
+          <div class="phone-list">
+            <a href="tel:+79061761373" class="phone-link num">
+              <span>+7 (906) 176-13-73</span>
+              <span class="phone-note">основной</span>
+            </a>
+            <a href="tel:+79374629700" class="phone-link num">
+              <span>+7 (937) 462-97-00</span>
+              <span class="phone-note">доставка</span>
+            </a>
+            <a href="tel:+79618425017" class="phone-link num">
+              <span>+7 (961) 842-50-17</span>
+              <span class="phone-note">зал и бронь</span>
+            </a>
+          </div>
+
+          <button type="button" class="btn-primary" data-open-cart>Открыть собранный заказ</button>
+          <a href="https://vk.ru/yapono_italyano_elista08" target="_blank" rel="noopener" class="btn-secondary">Официальная группа ВКонтакте</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ПОДВАЛ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">Японо-Итальяно, Элиста</div>
+        <p class="footer-credits">г. Элиста, 9-й микрорайон, д. 29Б, стр. 9 (Аллея на Ступу Просветления) и 9-й микрорайон, д. 21. Зал открыт с десяти утра до полуночи, служба доставки работает до двух часов ночи.</p>
+        <div class="footer-links">
+          <a href="#menu-workbench">Меню</a>
+          <a href="#delivery-zones">Зоны доставки</a>
+          <a href="https://vk.ru/yapono_italyano_elista08" target="_blank" rel="noopener">ВКонтакте</a>
+          <a href="https://2gis.ru/ehlista/firm/70000001028569624" target="_blank" rel="noopener">Карточка в 2ГИС</a>
+        </div>
+      </div>
+
+      <div class="footer-credits">
+        <p>Цены, граммовки и составы сверены по 10 официальным листам меню сообщества «Японо-Итальяно Элиста» (vk.ru/yapono_italyano_elista08). Наличие ежедневных акционных позиций уточняйте у оператора при подтверждении заказа. Фотографии блюд и интерьера принадлежат кафе «Японо-Итальяно» (архив ВК и галерея филиала в 2ГИС).</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- НИЖНЯЯ МОБИЛЬНАЯ ПАНЕЛЬ КОРЗИНЫ ПОД БОЛЬШОЙ ПАЛЕЦ -->
+  <div id="mobile-cart-bar" class="mobile-cart-bar" hidden>
+    <div class="mobile-bar-inner">
+      <div class="mobile-bar-info">
+        <div id="mobile-bar-title" class="mobile-bar-title num">В заказе 1 поз.</div>
+        <div id="mobile-bar-hint" class="mobile-bar-hint">Доставка в термосумке</div>
+      </div>
+      <button type="button" class="btn-primary" data-open-cart>
+        <span>Оформить</span>
+        <span id="mobile-bar-price" class="num">0 ₽</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ВЫДВИЖНАЯ ШТОРКА ЗАКАЗА -->
+  <dialog id="cart-drawer" class="cart-dialog" aria-labelledby="cart-drawer-title">
+    <div class="drawer-shell">
+      <div class="drawer-head">
+        <h2 id="cart-drawer-title" class="drawer-title">Ваш заказ</h2>
+        <button type="button" class="btn-close-drawer" data-close-cart>Закрыть</button>
+      </div>
+
+      <div id="cart-empty-box">
+        <p class="section-sub">Вы ещё не добавили ни одного блюда. Откройте меню, выберите диаметр пиццы или сет на компанию, и сайт сам посчитает порог бесплатной доставки в ваш микрорайон.</p>
+        <div style="margin-top: var(--space-md)">
+          <button type="button" id="empty-go-menu-btn" class="btn-primary">Перейти к выбору блюд</button>
+        </div>
+      </div>
+
+      <div id="cart-filled-box" hidden>
+        <div class="field-group">
+          <label for="drawer-zone-select">Район доставки или точка самовывоза</label>
+          <select id="drawer-zone-select" class="field-select" data-zone-select>
+            <option value="vostok">Восток, 2, 6-9 мкр (от 1 000 ₽)</option>
+            <option value="city">Другие районы Элисты (от 1 200 ₽)</option>
+            <option value="suburb">Троицкое и Вознесеновка (от 3 500 ₽)</option>
+            <option value="pickup29">Самовывоз: 9-й мкр, 29Б (Аллея)</option>
+            <option value="pickup21">Самовывоз: 9-й мкр, 21</option>
+          </select>
+        </div>
+
+        <div id="cart-delivery-progress" style="margin-top: var(--space-sm)"></div>
+        <div id="cart-upsell-box" style="margin-top: var(--space-sm)" hidden></div>
+
+        <div id="cart-items-list" class="cart-lines" style="margin-top: var(--space-sm)"></div>
+
+        <div class="persons-row">
+          <span>Палочки и приборы (персон)</span>
+          <div class="qty-stepper">
+            <button type="button" id="persons-dec" class="qty-btn" aria-label="Меньше персон">−</button>
+            <span id="persons-count-val" class="qty-val num">2</span>
+            <button type="button" id="persons-inc" class="qty-btn" aria-label="Больше персон">+</button>
+          </div>
+        </div>
+
+        <div class="checkout-fields">
+          <div class="field-group">
+            <label for="order-name">Как к вам обращаться</label>
+            <input id="order-name" type="text" class="field-input" autocomplete="name" placeholder="Например, Баир">
+          </div>
+
+          <div class="field-group">
+            <label for="order-phone">Телефон для подтверждения оператором</label>
+            <input id="order-phone" type="tel" class="field-input" autocomplete="tel" placeholder="+7 (906) 000-00-00">
+          </div>
+
+          <div id="checkout-address-group" class="field-group">
+            <label for="order-address">Микрорайон / улица, дом, подъезд, квартира</label>
+            <input id="order-address" type="text" class="field-input" autocomplete="street-address" placeholder="Например, 8 мкр, д. 14, подъезд 2, кв. 45">
+          </div>
+
+          <div class="field-group">
+            <label for="order-payment">Как удобнее оплатить</label>
+            <select id="order-payment" class="field-select">
+              <option value="Картой или переводом">Картой или переводом при получении</option>
+              <option value="Наличными">Наличными курьеру / в кассе</option>
+              <option value="Плати частями">Сервис «Плати частями» (в зале)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="order-comment">Пожелания кухне или курьеру (необязательно)</label>
+            <input id="order-comment" type="text" class="field-input" placeholder="Код домофона, сдача с 5000 ₽, без лука">
+          </div>
+        </div>
+
+        <div id="cart-breakdown" class="cart-summary-box" style="margin-top: var(--space-sm)"></div>
+
+        <div class="field-group" style="margin-top: var(--space-sm)">
+          <label>Готовый бланк заказа для отправки оператору</label>
+          <pre id="order-slip-preview" class="order-slip-box"></pre>
+        </div>
+
+        <p id="order-action-feedback" class="action-feedback" role="status"></p>
+
+        <div class="drawer-actions">
+          <button type="button" id="send-vk-order-btn" class="btn-primary">Скопировать заказ и открыть диалог ВК</button>
+          <a href="tel:+79061761373" class="btn-secondary">Позвонить оператору: +7 (906) 176-13-73</a>
+          <button type="button" id="share-order-btn" class="btn-secondary">Поделиться списком в мессенджер</button>
+          <button type="button" id="clear-cart-btn" class="btn-secondary">Очистить корзину</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./menu-data.js"></script>
+  <script src="./app.js"></script>
+  <script type="module" src="./pizza-3d.js"></script>
+</body>
+</html>
