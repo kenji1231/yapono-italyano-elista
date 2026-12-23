@@ -1,0 +1,8 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "src/**/*.ts", "src/**/*.astro", "tests/**/*.ts", "playwright.config.ts"],
+  "exclude": ["dist", ".pr1-generated"],
+  "compilerOptions": {
+    "resolveJsonModule": true
+  }
+}

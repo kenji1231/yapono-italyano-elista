@@ -39,7 +39,20 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return [];
       const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
+      if (!Array.isArray(parsed)) return [];
+      const available = new Map(getAllSearchableItems().map((dish) => [dish.id, dish]));
+      return parsed.flatMap((item) => {
+        if (!item || typeof item.key !== "string" || !Number.isSafeInteger(item.qty) || item.qty < 1) return [];
+        const dish = available.get(item.dishId);
+        if (!dish) return [];
+        if (dish.isPizza) {
+          const tier = DATA.meta.pizzaTiers.find((size) => item.key === dish.id + "::cm" + size.key);
+          if (!tier) return [];
+          return [{ ...item, unitPrice: getPizzaPrice(dish, tier.key), grams: tier.grams, needsPizzaBox: true }];
+        }
+        if (dish.choices?.length && !dish.choices.includes(item.option)) return [];
+        return [{ ...item, unitPrice: dish.price, grams: dish.grams, needsPizzaBox: Boolean(dish.addBox) }];
+      });
     } catch (_) {
       return [];
     }
@@ -560,6 +573,10 @@
         '" loading="lazy" width="640" height="480" class="dish-photo">' +
         "</picture>" +
         "</div>";
+    } else if (dish.photoPath) {
+      mediaHtml = '<div class="dish-photo-wrap"><img src="' +
+        escapeAttr(dish.photoPath) + '" alt="' + escapeAttr(dish.name) +
+        '" loading="lazy" width="640" height="480" class="dish-photo"></div>';
     }
 
     let badgesHtml = "";
@@ -659,7 +676,7 @@
 
     return (
       '<article class="dish-row' +
-      (dish.photo ? " has-photo" : "") +
+      (dish.photo || dish.photoPath ? " has-photo" : "") +
       '" data-dish-card="' +
       escapeAttr(dish.id) +
       '">' +

@@ -1,0 +1,6 @@
+---
+import storefront from '../../index.html?raw';
+const html = storefront.replace(/^<!doctype html>\s*/i, '');
+---
+<!doctype html>
+<Fragment set:html={html} />

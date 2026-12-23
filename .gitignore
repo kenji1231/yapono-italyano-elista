@@ -2,4 +2,12 @@ node_modules/
 .hallmark/shots/
 scripts/verify-*.mjs
 scripts/serve.mjs
-package-lock.json
+.astro/
+.pr1-generated/
+dist/
+test-results/
+playwright-report/
+.env
+.env.*
+!.env.example
+artifacts/qa/

@@ -1113,7 +1113,11 @@ function initPizza3D() {
 
     const addBtn = document.getElementById("iso-pick-pizza-btn");
     if (addBtn) {
-      addBtn.textContent = `Добавить ${rec.name.replace("Пицца ", "")} ${tierData.cm} см за ${tierData.price} \u20BD`;
+      const available = window.YAPONO_DATA?.pizzas?.some((dish) => dish.id === rec.id);
+      addBtn.disabled = !available;
+      addBtn.textContent = available
+        ? `Добавить ${rec.name.replace("Пицца ", "")} ${tierData.cm} см за ${tierData.price} \u20BD`
+        : "Временно нет";
     }
     syncAutoRotateBtn();
   }
