@@ -1,0 +1,70 @@
+---
+import { publicationSettings } from '../lib/publication';
+interface Props { title: string; lead: string; active: string; detail?: boolean; utility?: boolean }
+const { title, lead, active, detail = false, utility = false } = Astro.props;
+const config = publicationSettings();
+const noindex = !config.ready || utility;
+const canonical = noindex ? '' : config.origin + Astro.url.pathname;
+const pages = [
+  ['/privacy', 'Конфиденциальность'],
+  ['/offer', 'Условия заказа'],
+  ['/qr', 'QR для печати'],
+] as const;
+if (noindex) Astro.response.headers.set('X-Robots-Tag', 'noindex, follow');
+Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#efe6d6" />
+    <link rel="icon" href="/assets/web/logo-96.webp" type="image/webp" />
+    <title>{title} · Японо-Итальяно, Элиста</title>
+    <meta name="description" content={lead} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="stylesheet" href="/tokens.css" />
+    <link rel="stylesheet" href="/base.css" />
+    <link rel="stylesheet" href="/legal.css" />
+  </head>
+  <body class:list={['publication', { 'pub-print-label': active === '/qr' }]}>
+    <header class="pub-header no-print">
+      <div>
+        <a class="pub-home" href="/" aria-label="Японо-Итальяно, вернуться в меню">Японо-Итальяно <span>Элиста</span></a>
+        <a class="pub-back" href="/#menu-workbench">Смотреть меню</a>
+      </div>
+    </header>
+    <main class="pub-main" id="main">
+      <div class="pub-intro no-print">
+        <p class="pub-kicker">{active === '/qr' ? 'Материалы для печати' : 'Информация для гостей'}</p>
+        <h1>{title}</h1>
+        <p class="pub-lead">{lead}</p>
+      </div>
+      {!config.ready && detail && <aside class="pub-note no-print">
+        <strong>Черновик, не действует для реальных заказов.</strong> Реквизиты и редакция не утверждены, приём заказов на сайте отключён.
+      </aside>}
+      <div class="pub-body">
+        <slot />
+      </div>
+      {detail && <section class="pub-requisites no-print" aria-labelledby="publication-requisites">
+        <h2 id="publication-requisites">Реквизиты</h2>
+        {config.ready ?
+          <dl>
+            <dt>Организация или ИП</dt><dd>{config.entity}</dd>
+            <dt>ИНН</dt><dd>{config.inn}</dd>
+            <dt>{config.registration.length === 13 ? 'ОГРН' : 'ОГРНИП'}</dt><dd>{config.registration}</dd>
+            <dt>Юридический адрес</dt><dd>{config.address}</dd>
+            <dt>Почта для обращений</dt><dd><a href={'mailto:' + config.email}>{config.email}</a></dd>
+            <dt>Редакция документа</dt><dd><time datetime={config.version}>{config.version.split('-').reverse().join('.')}</time></dd>
+          </dl>
+          : <p>Данные будут указаны после утверждения владельцем.</p>}
+      </section>}
+    </main>
+    <footer class="pub-footer no-print">
+      <nav aria-label="Справочная информация">
+        {pages.map(([href, label]) => <a href={href} aria-current={active === href ? 'page' : undefined}>{label}</a>)}
+      </nav>
+    </footer>
+  </body>
+</html>

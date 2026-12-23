@@ -1,0 +1,20 @@
+{
+	admin off
+}
+
+{$SITE_URL} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+	# Do not configure trusted upstreams without verifying their ownership and ranges.
+	# Caddy discards client-supplied X-Forwarded-* by default and supplies the proxy values to Astro.
+	reverse_proxy app:4321 {
+		header_up -Forwarded
+	}
+}

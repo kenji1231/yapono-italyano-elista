@@ -11,3 +11,8 @@ playwright-report/
 .env.*
 !.env.example
 artifacts/qa/
+data/private/
+data/orders.json
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

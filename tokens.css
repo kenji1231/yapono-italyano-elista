@@ -102,6 +102,8 @@
   --font-body: "Golos Text", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: var(--font-body);
 
+  --target-size: 44px;
+  --target-touch: 48px;
   --radius-card: 12px;
   --radius-inner: 8px;
   --radius-pill: 999px;

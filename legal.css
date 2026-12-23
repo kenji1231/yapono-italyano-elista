@@ -1,0 +1,53 @@
+.publication { min-height: 100vh; display: flex; flex-direction: column; }
+.pub-header { background: var(--color-oak); color: var(--color-oak-ink); }
+.pub-header > div, .pub-footer nav { max-width: 62rem; padding-inline: var(--space-lg); margin-inline: auto; display: flex; align-items: center; flex-wrap: wrap; column-gap: var(--space-lg); }
+.pub-header > div { min-height: 74px; justify-content: space-between; }
+.pub-home, .pub-back, .pub-footer a { display: inline-flex; min-height: var(--target-touch); align-items: center; }
+.pub-home { font-weight: 800; text-decoration: none; flex-wrap: wrap; column-gap: var(--space-xs); }
+.pub-home span { color: var(--color-oak-muted); font-weight: 400; }
+.pub-main { width: min(100%, 62rem); margin-inline: auto; flex: 1; padding: clamp(2rem, 6vw, 4.5rem) var(--space-lg); }
+.pub-intro { display: grid; gap: var(--space-md); padding-bottom: var(--space-lg); border-bottom: 1px solid var(--color-rule-strong); }
+.pub-kicker { color: var(--color-muted); font-weight: 700; }
+.pub-intro h1 { font-size: clamp(1.7rem, 4vw, 2.85rem); line-height: 1.17; }
+.pub-lead { color: var(--color-ink-2); max-width: 60ch; font-size: var(--text-lead); }
+.pub-note { background: var(--color-accent-soft); color: var(--color-ink); border-inline-start: 3px solid var(--color-accent); padding: var(--space-md); margin-top: var(--space-lg); overflow-wrap: anywhere; }
+.pub-body > section { margin-top: var(--space-xl); }
+.pub-body h2, .pub-requisites h2 { font-size: var(--text-title); margin-bottom: var(--space-sm); }
+.pub-body section > p + p { margin-top: var(--space-sm); }
+.pub-body p, .pub-requisites dd { overflow-wrap: anywhere; }
+.pub-requisites { margin-top: var(--space-xl); border-top: 1px solid var(--color-rule-strong); padding-top: var(--space-lg); }
+.pub-requisites dl { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: var(--space-xs) var(--space-md); margin: 0; }
+.pub-requisites dt { color: var(--color-muted); }
+.pub-requisites dd { margin: 0; }
+.pub-footer { background: var(--color-paper-2); border-top: 1px solid var(--color-rule); padding-block: var(--space-xs); }
+.pub-footer a[aria-current="page"] { font-weight: 700; }
+.qr-desk { display: grid; grid-template-columns: minmax(0, 248px) minmax(0, 1fr); align-items: start; gap: var(--space-xl); margin-block: var(--space-xl) var(--space-lg); }
+.print-sheet { background: #fff; color: #141414; width: min(100%, 248px); border: 1px solid var(--color-rule); border-radius: var(--radius-sm, 6px); margin: 0; padding: var(--space-md); text-align: center; }
+.print-sheet strong, .print-sheet span { display: block; }
+.print-sheet span { font-size: var(--text-sm); }
+.print-sheet img { width: 100%; max-width: 174px; margin: var(--space-xs) auto 0; }
+.qr-controls { align-self: center; }
+.pub-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-block: var(--space-md); }
+.pub-button { display: inline-flex; min-height: var(--target-touch); align-items: center; padding: var(--space-xs) var(--space-md); background: var(--color-accent); color: var(--color-accent-ink); border: 1px solid var(--color-accent); border-radius: var(--radius-sm, 6px); font-weight: 700; text-decoration: none; text-align: center; cursor: pointer; }
+.pub-button-alt { color: var(--color-ink); background: var(--color-paper); border-color: var(--color-rule-strong); }
+.qr-target { display: inline-block; font-weight: 700; }
+.qr-target span { display: block; font-size: var(--text-sm); font-weight: 400; overflow-wrap: anywhere; }
+@media (max-width: 42rem) {
+  .pub-main, .pub-header > div, .pub-footer nav { padding-inline: var(--space-md); }
+  .qr-desk { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .pub-header > div { column-gap: var(--space-md); }
+}
+@media (max-width: 28rem) {
+  .pub-requisites dl { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  .pub-requisites dd:not(:last-child) { margin-bottom: var(--space-xs); }
+}
+@media print {
+  @page qrLabel { size: 60mm 70mm; margin: 4mm; }
+  .pub-print-label { page: qrLabel; display: block; min-height: 0; color: #000; background: #fff; }
+  .pub-print-label .no-print { display: none !important; }
+  .pub-print-label .pub-main, .qr-desk { display: block; width: auto; padding: 0; margin: 0; }
+  .print-sheet { width: 52mm; color: #000; border: 0; padding: 1mm 0 0; border-radius: 0; break-inside: avoid; }
+  .print-sheet strong { font: bold 10pt/1.2 sans-serif; }
+  .print-sheet span { font: 8pt/1.2 sans-serif; }
+  .print-sheet img { width: 46mm; height: 46mm; max-width: none; margin: 1mm auto 0; }
+}

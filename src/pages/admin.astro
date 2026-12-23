@@ -1,0 +1,62 @@
+---
+import { operatorSignedIn } from '../lib/admin-auth';
+
+const allowed = operatorSignedIn(Astro.cookies);
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('X-Frame-Options', 'DENY');
+Astro.response.headers.set('X-Content-Type-Options', 'nosniff');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+Astro.response.headers.set('Content-Security-Policy', "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'");
+---
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Заказы · Японо-Итальяно</title>
+  <link rel="stylesheet" href="/tokens.css" />
+  <link rel="stylesheet" href="/base.css" />
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+  <main class="operator">
+    <header class="operator-head">
+      <div>
+        <p class="operator-brand">Японо-Итальяно · Элиста</p>
+        <h1>{allowed ? 'Заказы кухни' : 'Вход для оператора'}</h1>
+      </div>
+      {allowed && <button id="operator-logout" type="button" class="operator-subtle">Выйти</button>}
+    </header>
+    {allowed ? (
+      <section id="operator-dashboard" aria-label="Заказы">
+        <div class="operator-controls">
+          <div class="operator-field">
+            <label for="order-period">Период по Элисте</label>
+            <select id="order-period">
+              <option value="today">Сегодня</option>
+              <option value="yesterday">Вчера</option>
+              <option value="all">Все</option>
+            </select>
+          </div>
+          <button id="operator-sound" type="button" class="operator-subtle" aria-pressed="false">Включить звук</button>
+        </div>
+        <p id="operator-revenue" class="operator-revenue">Загружаем заказы…</p>
+        <p id="operator-notice" role="status" class="operator-notice"></p>
+        <div id="operator-orders" class="operator-orders"></div>
+      </section>
+    ) : (
+      <form id="operator-login" class="operator-login" method="post" action="/api/admin-session">
+        <div class="operator-field">
+          <label for="operator-password">Пароль</label>
+          <input id="operator-password" type="password" maxlength="256" autocomplete="current-password" required />
+        </div>
+        <button type="submit">Войти</button>
+        <p id="operator-notice" role="status" class="operator-notice"></p>
+      </form>
+    )}
+    <noscript>Для работы панели нужен JavaScript.</noscript>
+  </main>
+  <script is:inline type="module" src="/admin.js"></script>
+</body>
+</html>

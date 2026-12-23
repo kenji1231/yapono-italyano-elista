@@ -1,0 +1,48 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    env_file:
+      - path: ${YAPONO_ENV_FILE:-.env}
+        format: raw
+    environment:
+      HOST: 0.0.0.0
+      PORT: "4321"
+      SITE_URL: ${SITE_URL:?Set the approved HTTPS origin in .env}
+      APP_ORIGIN: ${SITE_URL:?Set the approved HTTPS origin in .env}
+      TRUSTED_PROXY: "1"
+      ORDERS_DB_PATH: /app/data/private/orders.sqlite
+      NODE_ENV: production
+    volumes:
+      - orders:/app/data/private
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=64m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      SITE_URL: ${SITE_URL:?Set the approved HTTPS origin in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  orders:
+  caddy_data:
+  caddy_config:

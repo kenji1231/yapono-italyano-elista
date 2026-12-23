@@ -12,6 +12,11 @@ img, video { max-width: 100%; height: auto; display: block; }
 svg { display: block; }
 [hidden] { display: none !important; }
 button, input, select, textarea { font: inherit; }
+button { min-inline-size: var(--target-size); min-block-size: var(--target-size); }
+input, select, textarea { font-size: var(--text-md); }
+@media (pointer: coarse) {
+  button { min-inline-size: var(--target-touch); min-block-size: var(--target-touch); }
+}
 .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
 .num, .figure, td.num { font-variant-numeric: tabular-nums; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

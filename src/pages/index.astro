@@ -1,6 +1,28 @@
 ---
 import storefront from '../../index.html?raw';
-const html = storefront.replace(/^<!doctype html>\s*/i, '');
+import { escapeMarkup, publicationSettings, restaurantData } from '../lib/publication';
+
+const config = publicationSettings();
+const origin = escapeMarkup(config.origin);
+const data = JSON.stringify(restaurantData(config.origin)).replace(/</g, '\\u003c');
+const meta = config.ready
+  ? '<link rel="canonical" href="' + origin + '/">\n'
+    + '<meta property="og:url" content="' + origin + '/">\n'
+    + '<meta property="og:image" content="' + origin + '/assets/web/hero-table-1200.webp">\n'
+    + '<script type="application/ld+json">' + data + '</script>'
+  : '<meta name="robots" content="noindex, follow">';
+let html = storefront.replace(/^<!doctype html>\s*/i, '')
+  .replace(/<!-- publication-head -->\s*<meta name="robots" content="noindex, follow">/, () => meta);
+if (config.ready) html = html.replace('data-order-version=""', 'data-order-version="' + escapeMarkup(config.version) + '"')
+  .replace('id="order-publication-notice"', 'id="order-publication-notice" hidden');
+if (!config.ready) Astro.response.headers.set('X-Robots-Tag', 'noindex, follow');
+Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+if (config.metrika) html = html.replace('id="analytics-choice"', 'id="analytics-choice" data-counter="' + config.metrika
+  + '" data-origin="' + origin + '" data-version="' + escapeMarkup(config.version) + '"');
 ---
 <!doctype html>
 <Fragment set:html={html} />
+<script>
+  import '../scripts/pizza-setup';
+  import '../scripts/metrika';
+</script>

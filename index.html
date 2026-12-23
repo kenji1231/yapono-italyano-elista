@@ -6,72 +6,30 @@
   <title>Японо-Итальяно в Элисте: полное меню роллов и пиццы 30-50 см с доставкой до 02:00</title>
   <meta name="description" content="Кафе и ночная доставка «Японо-Итальяно» в Элисте (9-й мкр, 29Б, Аллея на Ступу). 72 вида пиццы от 30 до 50 см, 78 роллов, 12 сетов до 2 кг, паста, WOK и Том Ям. Бесплатная доставка по микрорайонам от 1000 ₽.">
   <meta name="theme-color" content="#efe6d6">
+  <link rel="icon" href="./assets/web/logo-96.webp" type="image/webp">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Японо-Итальяно (Элиста): пицца до 50 см, роллы и сеты до 02:00">
   <meta property="og:description" content="Полное меню из 10 разделов с честным расчётом доставки по микрорайонам Элисты, Троицкому и Вознесеновке.">
-  <meta property="og:image" content="assets/photos/hero-table.jpg">
+  <!-- publication-head -->
+  <meta name="robots" content="noindex, follow">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+    imagesrcset="assets/web/roll-chopsticks-640.webp 640w, assets/web/roll-chopsticks-800.webp 800w, assets/web/roll-chopsticks-1200.webp 1200w"
+    imagesizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) calc(100vw - 48px), 620px">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./base.css">
   <link rel="stylesheet" href="./styles.css">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Restaurant",
-    "name": "Японо-Итальяно",
-    "description": "Кафе и служба доставки японской, итальянской и паназиатской кухни в Элисте: 72 пиццы 30-50 см, 78 роллов, 12 сетов, паста, WOK и супы.",
-    "image": [
-      "assets/photos/hero-table.jpg",
-      "assets/photos/rolls-baked.jpg",
-      "assets/photos/interior-booths.jpg"
-    ],
-    "telephone": "+7-906-176-13-73",
-    "priceRange": "₽₽",
-    "servesCuisine": ["Японская кухня", "Итальянская кухня", "Пицца", "Суши и роллы", "Паназиатская кухня"],
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "9-й микрорайон, 29Б, стр. 9 (Аллея на Ступу)",
-      "addressLocality": "Элиста",
-      "addressRegion": "Республика Калмыкия",
-      "postalCode": "358014",
-      "addressCountry": "RU"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 46.3125,
-      "longitude": 44.2858
-    },
-    "openingHoursSpecification": [
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        "opens": "10:00",
-        "closes": "23:59"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        "description": "Служба доставки",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        "opens": "09:30",
-        "closes": "02:00"
-      }
-    ],
-    "sameAs": [
-      "https://vk.ru/yapono_italyano_elista08",
-      "https://2gis.ru/ehlista/firm/70000001028569624"
-    ]
-  }
-  </script>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand-link">
-        <img src="assets/photos/logo.jpg" alt="Эмблема кафе Японо-Итальяно" width="44" height="44" class="brand-logo">
+        <img src="assets/web/logo-96.webp" alt="Эмблема кафе Японо-Итальяно" width="44" height="44" class="brand-logo" decoding="async" fetchpriority="low">
         <span class="brand-text">
           <span class="brand-name">Японо-Итальяно</span>
           <span class="brand-place">Элиста, 9-й мкр, 29Б</span>
@@ -86,7 +44,7 @@
       </nav>
 
       <div class="header-actions">
-        <span id="live-hours-chip" class="hours-status" role="status">Доставка до 02:00</span>
+        <span id="live-hours-chip" class="hours-status">Доставка с 09:30 до 02:00</span>
         <button type="button" class="btn-cart-nav" data-open-cart aria-label="Открыть заказ">
           <span id="nav-cart-sum">Заказ</span>
           <span id="nav-cart-count" class="cart-badge num">0</span>
@@ -102,6 +60,7 @@
         <div class="hero-copy">
           <h1 class="hero-title">Роллы и пицца до 50 см в Элисте</h1>
           <p class="hero-lede">Готовим на Аллее на Ступу и привозим в термосумках до двух ночи.</p>
+          <p id="hero-kitchen-status" class="hero-kitchen-status" role="status">Доставка с 09:30 до 02:00 по времени Элисты.</p>
 
           <div class="hero-actions">
             <a href="#menu-workbench" class="btn-primary">Открыть меню</a>
@@ -126,7 +85,7 @@
         <figure class="hero-media">
           <div class="hero-picture-frame">
             <picture>
-              <source type="image/webp" srcset="assets/web/roll-chopsticks-640.webp 640w, assets/web/roll-chopsticks-1200.webp 1200w" sizes="(max-width: 1024px) 94vw, 620px">
+              <source type="image/webp" srcset="assets/web/roll-chopsticks-640.webp 640w, assets/web/roll-chopsticks-800.webp 800w, assets/web/roll-chopsticks-1200.webp 1200w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) calc(100vw - 48px), 620px">
               <img src="assets/photos/roll-chopsticks.jpg" alt="Стол в кафе Японо-Итальяно: суп Том Ям с рисом, салат Цезарь, роллы в сырной обёртке и тирамису" width="1200" height="900" fetchpriority="high" class="hero-img">
             </picture>
           </div>
@@ -146,7 +105,7 @@
 
           <div class="search-box">
             <label for="menu-search-input" class="visually-hidden">Поиск блюда или ингредиента</label>
-            <input id="menu-search-input" type="search" class="field-input search-input" placeholder="Найти: угорь, сорренто, том ям, песто…">
+            <input id="menu-search-input" type="search" class="field-input search-input" maxlength="120" placeholder="Найти: угорь, сорренто, том ям, песто…">
             <button type="button" id="menu-search-clear" class="search-clear-btn" hidden>Сбросить</button>
           </div>
         </div>
@@ -159,7 +118,7 @@
 
         <div class="active-cat-bar">
           <h3 id="menu-active-heading" class="active-cat-heading">Хиты и акции</h3>
-          <span id="menu-active-note" class="active-cat-note">Главные блюда и акции дня</span>
+          <span id="menu-active-note" class="active-cat-note" role="status">Главные блюда и акции дня</span>
         </div>
 
         <div id="menu-items-grid" class="menu-grid">
@@ -170,8 +129,48 @@
       </div>
     </section>
 
-    <!-- 3. ИНТЕРАКТИВНАЯ 3D-ПИЦЦА НА THREE.JS: вращение 360°, 5 этапов приготовления и 3 рецепта -->
-    <section id="oven-station" class="iso-section">
+    <!-- 3. Постер и студийный просмотр блюда; резервная печь не загружается до клика. -->
+    <section id="oven-station" class="iso-section" data-pizza-showcase>
+      <div class="container iso-layout pizza-showcase-layout">
+        <div class="iso-copy">
+          <h2 class="section-title">Пицца «Пепперони» в 3D</h2>
+          <p class="section-sub">Посмотрите бортик и начинку со всех сторон. Размер для заказа выбирается отдельно.</p>
+          <div class="pizza-3d-control-block">
+            <span class="filter-group-caption">Диаметр:</span>
+            <div class="iso-controls" role="group" aria-label="Диаметр Пепперони">
+              <button type="button" class="size-chip" data-showcase-tier="30" aria-pressed="false">30 см</button>
+              <button type="button" class="size-chip" data-showcase-tier="35" aria-pressed="false">35 см</button>
+              <button type="button" class="size-chip is-active" data-showcase-tier="40" aria-pressed="true">40 см</button>
+              <button type="button" class="size-chip" data-showcase-tier="50" aria-pressed="false">50 см</button>
+            </div>
+          </div>
+          <p id="pizza-showcase-size" class="iso-readout num" role="status">40 см, 1 000 г. 650 ₽ + 30 ₽ за коробку.</p>
+          <div class="hero-actions pizza-showcase-cta">
+            <button type="button" id="pizza-showcase-open" class="btn-primary" aria-expanded="false" aria-controls="pizza-showcase-stage">Открыть 3D-печь и покрутить (360°)</button>
+            <button type="button" id="pizza-showcase-add" class="btn-secondary">Добавить «Пепперони» 40 см</button>
+          </div>
+          <noscript>Для вращения модели включите JavaScript. Фотография доступна и без него.</noscript>
+        </div>
+
+        <figure class="iso-stage-frame pizza-showcase-figure">
+          <div id="pizza-showcase-stage" class="pizza-showcase-visual" data-viewer="poster" data-lenis-prevent>
+            <picture class="pizza-showcase-poster">
+              <source type="image/webp" srcset="assets/web/rolls-baked-640.webp 640w, assets/web/rolls-baked-1200.webp 1200w" sizes="(max-width: 1024px) 94vw, 680px">
+              <img src="assets/web/rolls-baked-640.webp" alt="Пицца с рукколой, перепелиными яйцами и томатами" width="640" height="853" loading="lazy" decoding="async" fetchpriority="low">
+            </picture>
+            <div id="pizza-showcase-render" class="pizza-showcase-render" aria-label="Интерактивная модель пиццы"></div>
+          </div>
+          <figcaption class="pizza-showcase-caption">Фото блюда из материалов кафе. 3D — интерактивная модель пиццы.</figcaption>
+          <div id="pizza-showcase-actions" class="pizza-showcase-actions" role="group" aria-label="Ракурс 3D-модели" hidden>
+            <button type="button" class="cam-chip" data-pizza-action="left" aria-label="Повернуть влево">Влево</button>
+            <button type="button" class="cam-chip" data-pizza-action="right" aria-label="Повернуть вправо">Вправо</button>
+            <button type="button" class="cam-chip" data-pizza-action="top">Сверху</button>
+            <button type="button" class="cam-chip" data-pizza-action="angle">Под углом</button>
+          </div>
+          <p id="pizza-view-status" class="pizza-view-status" role="status"></p>
+        </figure>
+      </div>
+      <div id="pizza-legacy-panel" class="pizza-legacy-panel" hidden data-lenis-prevent>
       <div class="container iso-layout">
         <div class="iso-copy">
           <h2 class="section-title">Покрутите пиццу в 3D и посмотрите сборку</h2>
@@ -230,6 +229,7 @@
             <p id="pizza-3d-stage-desc">Бортик подрумянивается с лёгким леопардовым подпалом, сыр пузырится, и пицца уходит в термосумку.</p>
           </div>
         </div>
+      </div>
       </div>
     </section>
 
@@ -335,11 +335,24 @@
         <div class="footer-links">
           <a href="#menu-workbench">Меню</a>
           <a href="#delivery-zones">Зоны доставки</a>
+          <a href="/privacy">Конфиденциальность</a>
+          <a href="/offer">Условия заказа</a>
+          <a href="/qr">QR для печати</a>
           <a href="https://vk.ru/yapono_italyano_elista08" target="_blank" rel="noopener">ВКонтакте</a>
           <a href="https://2gis.ru/ehlista/firm/70000001028569624" target="_blank" rel="noopener">Карточка в 2ГИС</a>
         </div>
       </div>
 
+      <section id="analytics-choice" class="footer-analytics" aria-labelledby="analytics-choice-title" hidden>
+        <h2 id="analytics-choice-title">Аналитика сайта</h2>
+        <p>Необязательная Яндекс.Метрика помогает понять, какие разделы полезны. Можно отказаться. На оформление заказа это не влияет.</p>
+        <div>
+          <button type="button" class="btn-secondary" data-analytics-allow>Разрешить аналитику</button>
+          <button type="button" class="btn-secondary" data-analytics-deny>Не разрешать</button>
+        </div>
+        <p id="analytics-choice-feedback" role="status"></p>
+        <a href="/privacy">Что учитывает счётчик</a>
+      </section>
       <div class="footer-credits">
         <p>Цены, граммовки и составы сверены по 10 официальным листам меню сообщества «Японо-Итальяно Элиста» (vk.ru/yapono_italyano_elista08). Наличие ежедневных акционных позиций уточняйте у оператора при подтверждении заказа. Фотографии блюд и интерьера принадлежат кафе «Японо-Итальяно» (архив ВК и галерея филиала в 2ГИС).</p>
       </div>
@@ -361,7 +374,7 @@
   </div>
 
   <!-- ВЫДВИЖНАЯ ШТОРКА ЗАКАЗА -->
-  <dialog id="cart-drawer" class="cart-dialog" aria-labelledby="cart-drawer-title">
+  <dialog id="cart-drawer" class="cart-dialog" data-lenis-prevent aria-labelledby="cart-drawer-title">
     <div class="drawer-shell">
       <div class="drawer-head">
         <h2 id="cart-drawer-title" class="drawer-title">Ваш заказ</h2>
@@ -375,7 +388,16 @@
         </div>
       </div>
 
-      <div id="cart-filled-box" hidden>
+      <section id="order-receipt" class="order-receipt" aria-labelledby="order-receipt-number" hidden>
+        <p>Кухня получила заказ</p>
+        <h3 id="order-receipt-number" tabindex="-1"></h3>
+        <p id="order-receipt-eta"></p>
+        <ul id="order-receipt-items"></ul>
+        <p id="order-receipt-total" class="num"></p>
+        <a href="tel:+79061761373" class="btn-secondary">Позвонить оператору</a>
+      </section>
+
+      <form id="cart-filled-box" method="post" action="/api/order" data-order-version="" hidden>
         <div class="field-group">
           <label for="drawer-zone-select">Район доставки или точка самовывоза</label>
           <select id="drawer-zone-select" class="field-select" data-zone-select>
@@ -387,6 +409,7 @@
           </select>
         </div>
 
+        <p id="cart-kitchen-status" class="delivery-banner is-warn cart-kitchen-status" role="status" hidden></p>
         <div id="cart-delivery-progress" style="margin-top: var(--space-sm)"></div>
         <div id="cart-upsell-box" style="margin-top: var(--space-sm)" hidden></div>
 
@@ -404,18 +427,21 @@
         <div class="checkout-fields">
           <div class="field-group">
             <label for="order-name">Как к вам обращаться</label>
-            <input id="order-name" type="text" class="field-input" autocomplete="name" placeholder="Например, Баир">
+            <input id="order-name" type="text" class="field-input" maxlength="80" autocomplete="name" required placeholder="Например, Баир">
           </div>
 
           <div class="field-group">
             <label for="order-phone">Телефон для подтверждения оператором</label>
-            <input id="order-phone" type="tel" class="field-input" autocomplete="tel" placeholder="+7 (906) 000-00-00">
+            <input id="order-phone" type="tel" class="field-input" maxlength="32" autocomplete="tel" required placeholder="+7 (906) 000-00-00">
           </div>
 
           <div id="checkout-address-group" class="field-group">
             <label for="order-address">Микрорайон / улица, дом, подъезд, квартира</label>
-            <input id="order-address" type="text" class="field-input" autocomplete="street-address" placeholder="Например, 8 мкр, д. 14, подъезд 2, кв. 45">
+            <input id="order-address" type="text" class="field-input" maxlength="220" autocomplete="street-address" required placeholder="Например, 8 мкр, д. 14, подъезд 2, кв. 45">
           </div>
+
+          <p class="contact-draft-note">Черновик контактов остаётся в этом браузере. При подтверждении данные заказа получит оператор.</p>
+          <button type="button" id="clear-contact-draft" class="btn-secondary" hidden>Стереть сохранённые контакты</button>
 
           <div class="field-group">
             <label for="order-payment">Как удобнее оплатить</label>
@@ -428,31 +454,40 @@
 
           <div class="field-group">
             <label for="order-comment">Пожелания кухне или курьеру (необязательно)</label>
-            <input id="order-comment" type="text" class="field-input" placeholder="Код домофона, сдача с 5000 ₽, без лука">
+            <input id="order-comment" type="text" class="field-input" maxlength="280" placeholder="Код домофона, сдача с 5000 ₽, без лука">
           </div>
         </div>
 
         <div id="cart-breakdown" class="cart-summary-box" style="margin-top: var(--space-sm)"></div>
 
-        <div class="field-group" style="margin-top: var(--space-sm)">
-          <label>Готовый бланк заказа для отправки оператору</label>
-          <pre id="order-slip-preview" class="order-slip-box"></pre>
+        <div hidden aria-hidden="true">
+          <label for="order-website">Не заполняйте это поле</label>
+          <input id="order-website" type="text" tabindex="-1" autocomplete="off">
         </div>
-
+        <label class="checkout-consent" for="order-consent">
+          <input type="checkbox" id="order-consent" aria-describedby="order-consent-document" required>
+          <span>Я даю согласие на обработку персональных данных для заказа.</span>
+        </label>
+        <label class="checkout-consent" for="order-offer-accept">
+          <input type="checkbox" id="order-offer-accept" aria-describedby="order-offer-document" required>
+          <span>Я принимаю условия заказа (оферту).</span>
+        </label>
+        <nav class="checkout-legal-links" aria-label="Документы к заказу">
+          <a id="order-consent-document" href="/consent">Текст согласия</a>
+          <a id="order-offer-document" href="/offer">Текст оферты</a>
+        </nav>
+        <p id="order-publication-notice" class="action-feedback" role="status">Онлайн-оформление пока недоступно. Заказ можно уточнить по телефону.</p>
         <p id="order-action-feedback" class="action-feedback" role="status"></p>
-
         <div class="drawer-actions">
-          <button type="button" id="send-vk-order-btn" class="btn-primary">Скопировать заказ и открыть диалог ВК</button>
-          <a href="tel:+79061761373" class="btn-secondary">Позвонить оператору: +7 (906) 176-13-73</a>
-          <button type="button" id="share-order-btn" class="btn-secondary">Поделиться списком в мессенджер</button>
+          <button type="submit" id="submit-order-btn" class="btn-primary" disabled>Подтвердить заказ</button>
+          <a href="tel:+79061761373" class="btn-secondary">Позвонить оператору</a>
           <button type="button" id="clear-cart-btn" class="btn-secondary">Очистить корзину</button>
         </div>
-      </div>
+      </form>
     </div>
   </dialog>
 
-  <script src="./menu-data.js"></script>
-  <script src="./app.js"></script>
-  <script type="module" src="./pizza-3d.js"></script>
+  <script src="./menu-data.js" defer fetchpriority="low"></script>
+  <script type="module" src="./app.js" fetchpriority="low"></script>
 </body>
 </html>

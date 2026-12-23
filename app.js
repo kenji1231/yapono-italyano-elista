@@ -2,6 +2,8 @@
  * Меню 220+ позиций, выбор диаметра пиццы 30-50 см и начинок роллов,
  * расчёт доставки по микрорайонам Элисты, изометрический стенд Anatomy и мобильная корзина */
 
+import { contactLimits, getKitchenStatus, indexStorefront, normalizeContactDraft, normalizeMenuText, pickDeliveryExtra, searchStorefront } from "./storefront-rules.mjs";
+
 (function () {
   "use strict";
 
@@ -10,6 +12,9 @@
 
   const STORAGE_KEY = "yapono_elista_cart_v1";
   const ZONE_KEY = "yapono_elista_zone_v1";
+  const CONTACT_KEY = "yapono_elista_contact_v1";
+  const allDishes = getAllSearchableItems();
+  const searchIndex = indexStorefront(allDishes);
 
   const state = {
     activeCat: "featured",
@@ -20,6 +25,8 @@
     isoTier: "40",
     zoneId: loadSavedZone(),
     cart: loadSavedCart(),
+    submitting: false,
+    receipt: false,
     persons: 2,
     payment: "Картой или переводом",
     dishTierOverrides: {},
@@ -40,18 +47,24 @@
       if (!raw) return [];
       const parsed = JSON.parse(raw);
       if (!Array.isArray(parsed)) return [];
-      const available = new Map(getAllSearchableItems().map((dish) => [dish.id, dish]));
+      const available = new Map(allDishes.map((dish) => [dish.id, dish]));
       return parsed.flatMap((item) => {
         if (!item || typeof item.key !== "string" || !Number.isSafeInteger(item.qty) || item.qty < 1) return [];
         const dish = available.get(item.dishId);
         if (!dish) return [];
+        const key = item.key;
+        const qty = item.qty;
+        const title = dish.isPizza && !dish.name.startsWith("Пицца") ? "Пицца «" + dish.name + "»" : dish.name;
+        const current = { key, qty, dishId: dish.id, title };
         if (dish.isPizza) {
-          const tier = DATA.meta.pizzaTiers.find((size) => item.key === dish.id + "::cm" + size.key);
+          const tier = DATA.meta.pizzaTiers.find((size) => key === dish.id + "::cm" + size.key);
           if (!tier) return [];
-          return [{ ...item, unitPrice: getPizzaPrice(dish, tier.key), grams: tier.grams, needsPizzaBox: true }];
+          return [{ ...current, option: tier.cm + " см", unitPrice: getPizzaPrice(dish, tier.key), grams: tier.grams, needsPizzaBox: true }];
         }
-        if (dish.choices?.length && !dish.choices.includes(item.option)) return [];
-        return [{ ...item, unitPrice: dish.price, grams: dish.grams, needsPizzaBox: Boolean(dish.addBox) }];
+        const option = dish.choices?.length ? item.option : "";
+        if (dish.choices?.length && !dish.choices.includes(option)) return [];
+        if (key !== (option ? dish.id + "::ch_" + option : dish.id)) return [];
+        return [{ ...current, option, unitPrice: dish.price, grams: dish.grams, needsPizzaBox: Boolean(dish.addBox) }];
       });
     } catch (_) {
       return [];
@@ -143,7 +156,13 @@
     return found ? found.qty : 0;
   }
 
+  function analyticsGoal(name) {
+    document.dispatchEvent(new CustomEvent("yi-analytics", { detail: name }));
+  }
+
   function addDishToCart(dish) {
+    if (state.submitting) return;
+    state.receipt = false;
     const key = buildVariantKey(dish);
     const existing = state.cart.find((c) => c.key === key);
     if (existing) {
@@ -182,9 +201,11 @@
     }
     saveState();
     renderAll();
+    analyticsGoal("add_to_cart");
   }
 
   function changeCartQty(variantKey, delta) {
+    if (state.submitting) return;
     const idx = state.cart.findIndex((c) => c.key === variantKey);
     if (idx === -1) return;
     state.cart[idx].qty += delta;
@@ -247,33 +268,24 @@
     };
   }
 
-  /* Живой статус работы по времени Элисты (UTC+3) */
+  /* Время кухни не зависит от часового пояса устройства гостя. */
   function renderLiveHoursStatus() {
-    const el = document.getElementById("live-hours-chip");
-    if (!el) return;
-    const now = new Date();
-    const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
-    const elista = new Date(utcMs + 3 * 3600000);
-    const mins = elista.getHours() * 60 + elista.getMinutes();
-
-    // Доставка: 09:30 (570) до 02:00 (120)
-    const deliveryOpen = mins >= 570 || mins < 120;
-    // Зал: 10:00 (600) до 00:00 (1440)
-    const hallOpen = mins >= 600 && mins < 1440;
-
-    if (hallOpen) {
-      el.textContent = "Зал открыт до 00:00, доставка до 02:00";
-      el.dataset.open = "true";
-    } else if (deliveryOpen) {
-      el.textContent = "Ночная доставка работает до 02:00";
-      el.dataset.open = "true";
-    } else {
-      el.textContent = "Кухня откроется в 09:30, доступен предзаказ";
-      el.dataset.open = "wait";
+    const live = getKitchenStatus();
+    const chip = document.getElementById("live-hours-chip");
+    if (chip && chip.textContent !== live.short) chip.textContent = live.short;
+    for (const id of ["hero-kitchen-status", "cart-kitchen-status"]) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      if (el.textContent !== live.message) el.textContent = live.message;
+      el.dataset.open = live.isPreorder ? "wait" : "true";
     }
+    const dialog = document.getElementById("cart-drawer");
+    const cartBanner = document.getElementById("cart-kitchen-status");
+    if (cartBanner) cartBanner.hidden = !live.isPreorder;
+    const preorder = String(live.isPreorder);
+    if (dialog) dialog.dataset.preorder = preorder;
   }
 
-  /* Изометрический стенд Anatomy (Печь 30-50 см и термоконтур) */
   function initIsoBench() {
     const mount = document.getElementById("iso-bench-mount");
     if (!mount || !window.YAPONO_ISO) return;
@@ -386,9 +398,9 @@
     }
 
     const addrWrap = document.getElementById("checkout-address-group");
-    if (addrWrap) {
-      addrWrap.hidden = Boolean(zone.isPickup);
-    }
+    const address = document.getElementById("order-address");
+    if (addrWrap) addrWrap.hidden = Boolean(zone.isPickup);
+    if (address) address.disabled = Boolean(zone.isPickup);
   }
 
   /* Рендер вкладок категорий, подкатегорий и карточек блюд */
@@ -714,17 +726,11 @@
     const clearBtn = document.getElementById("menu-search-clear");
     if (!grid) return;
 
-    const q = state.search.trim().toLowerCase();
+    const q = normalizeMenuText(state.search);
     if (clearBtn) clearBtn.hidden = q.length === 0;
 
-    let pool = q ? getAllSearchableItems() : getItemsForCategory(state.activeCat);
-
-    if (q) {
-      pool = pool.filter((item) => {
-        const hay = (item.name + " " + (item.desc || "") + " " + (item.sub || "")).toLowerCase();
-        return hay.indexOf(q) !== -1;
-      });
-    } else if (state.activeSub !== "all") {
+    let pool = q ? searchStorefront(searchIndex, q) : getItemsForCategory(state.activeCat);
+    if (!q && state.activeSub !== "all") {
       pool = pool.filter((item) => item.sub === state.activeSub);
     }
 
@@ -810,63 +816,129 @@
 
   function renderMenuSection() {
     renderCategoryTabs();
-    const baseItems = state.search.trim() ? getAllSearchableItems() : getItemsForCategory(state.activeCat);
+    const baseItems = normalizeMenuText(state.search) ? allDishes : getItemsForCategory(state.activeCat);
     renderSubFilters(baseItems);
     renderMenuGrid();
   }
 
   /* Мобильный бар корзины + выдвижная шторка заказа (<dialog>) */
-  function findSmartUpsell(shortfall) {
-    if (shortfall <= 0 || shortfall > 500) return null;
-    const candidates = [
-      { id: "rl-cucumber", name: "Ролл с огурцом", grams: 180, price: 130 },
-      { id: "sn-fries", name: "Картофель фри", grams: 150, price: 190 },
-      { id: "sn-croutons", name: "Гренки чесночные", grams: 130, price: 200 },
-      { id: "sn-cheesesticks", name: "Сырные палочки", grams: 150, price: 260 },
-      { id: "ds-tiramisu", name: "Тирамису", grams: 125, price: 290 },
-      { id: "fc-pesto", name: "Фокачча с песто и пармезаном", grams: 300, price: 350 }
-    ];
-    return candidates.find((c) => c.price >= shortfall) || candidates[candidates.length - 1];
+  function bindContactDraft() {
+    const fields = Object.keys(contactLimits).map((id) => document.getElementById(id)).filter(Boolean);
+    const clear = document.getElementById("clear-contact-draft");
+    let draft = normalizeContactDraft(null);
+    try {
+      draft = normalizeContactDraft(JSON.parse(localStorage.getItem(CONTACT_KEY) || "null"));
+    } catch { /* The cart works even if storage is unavailable or invalid. */ }
+    fields.forEach((field) => { field.value = draft[field.id]; });
+    if (clear) clear.hidden = !Object.values(draft).some(Boolean);
+
+    function saveDraft() {
+      draft = normalizeContactDraft(Object.fromEntries(fields.map((field) => [field.id, field.value])));
+      const hasContact = Object.values(draft).some(Boolean);
+      if (clear) clear.hidden = !hasContact;
+      try {
+        if (hasContact) localStorage.setItem(CONTACT_KEY, JSON.stringify(draft));
+        else localStorage.removeItem(CONTACT_KEY);
+      } catch { /* Keep the form usable without storage permission. */ }
+    }
+    fields.forEach((field) => field.addEventListener("input", saveDraft));
+    clear?.addEventListener("click", () => {
+      fields.forEach((field) => { field.value = ""; });
+      saveDraft();
+      fields[0]?.focus();
+    });
   }
 
-  function buildOrderText() {
-    const totals = computeTotals();
-    const nameVal = (document.getElementById("order-name")?.value || "").trim();
-    const phoneVal = (document.getElementById("order-phone")?.value || "").trim();
-    const addrVal = (document.getElementById("order-address")?.value || "").trim();
-    const noteVal = (document.getElementById("order-comment")?.value || "").trim();
+  function renderReceipt(data) {
+    const number = document.getElementById("order-receipt-number");
+    const timing = document.getElementById("order-receipt-eta");
+    const items = document.getElementById("order-receipt-items");
+    const amount = document.getElementById("order-receipt-total");
+    number.textContent = "#" + data.orderId;
+    timing.textContent = (data.isPreorder ? "Предзаказ к открытию кухни в 09:30. Ориентир после открытия: " : "Ориентир: ") + data.eta;
+    items.replaceChildren(...data.items.map((dish) => {
+      const row = document.createElement("li");
+      const option = dish.tier ? dish.tier + " см" : dish.choice;
+      row.textContent = dish.qty + " × " + dish.name + (option ? " (" + option + ")" : "");
+      return row;
+    }));
+    amount.textContent = "Итого: " + formatRub(data.total) + (data.boxSum ? ", включая коробки " + formatRub(data.boxSum) : "")
+      + (data.deliveryFee ? " и доставку " + formatRub(data.deliveryFee) : "");
+    number.focus();
+  }
 
-    const lines = [];
-    lines.push("Заказ в «Японо-Итальяно» (Элиста):");
-    lines.push("");
-    state.cart.forEach((item, idx) => {
-      const opt = item.option ? " (" + item.option + ")" : "";
-      lines.push(
-        (idx + 1) + ". " + item.title + opt + " x " + item.qty + " = " + formatRub(item.unitPrice * item.qty)
-      );
-    });
-    if (totals.pizzaBoxes > 0) {
-      lines.push("Коробка для пиццы x " + totals.pizzaBoxes + " = " + formatRub(totals.boxSum));
+  async function submitOrder(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const totals = computeTotals();
+    if (state.submitting || !state.cart.length || totals.belowMinOrder || !form.reportValidity()) return;
+    const field = (id) => document.getElementById(id);
+    const consent = field("order-consent");
+    const offer = field("order-offer-accept");
+    if (!consent.checked || !offer.checked || !form.dataset.orderVersion) return;
+    const status = field("order-action-feedback");
+    const say = (text, error = false) => {
+      status.textContent = text;
+      status.dataset.error = String(error);
+    };
+    const body = {
+      items: state.cart.map((line) => ({
+        dishId: line.dishId,
+        qty: line.qty,
+        tier: /::cm(30|35|40|50)$/.exec(line.key)?.[1],
+        choice: line.key.includes("::ch_") ? line.option : undefined
+      })),
+      zoneId: state.zoneId,
+      persons: state.persons,
+      payment: field("order-payment").value,
+      customerName: field("order-name").value,
+      phone: field("order-phone").value,
+      address: totals.zone.isPickup ? "" : field("order-address").value,
+      comment: field("order-comment").value,
+      consent152fz: consent.checked,
+      acceptOffer: offer.checked,
+      legalVersion: form.dataset.orderVersion,
+      honeypot: field("order-website").value
+    };
+    state.submitting = true;
+    form.setAttribute("aria-busy", "true");
+    field("submit-order-btn").disabled = true;
+    say("Передаём заказ на кухню…");
+
+    try {
+      const response = await fetch("/api/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(12000)
+      });
+      const data = await response.json();
+      if (response.status !== 200 || data.ok !== true) {
+        const names = Array.isArray(data.unavailable) ? data.unavailable.map((dish) => dish.name || dish.id).join(", ") : "";
+        const message = names ? "Сейчас нет: " + names + ". Уберите эти блюда и повторите." : data.message;
+        say(message || "Заказ не подтверждён. Корзина сохранена.", true);
+        return;
+      }
+      if (!/^YI-\d{4,}$/.test(data.orderId) || !Array.isArray(data.items)) {
+        throw new Error("Unconfirmed receipt");
+      }
+      state.receipt = true;
+      state.cart = [];
+      consent.checked = false;
+      offer.checked = false;
+      field("order-comment").value = "";
+      say("");
+      saveState();
+      renderAll();
+      renderReceipt(data);
+      analyticsGoal("order_submit_success");
+    } catch {
+      say("Ответ о заказе не получен. Перед повтором уточните у оператора. Корзина сохранена.", true);
+    } finally {
+      state.submitting = false;
+      form.removeAttribute("aria-busy");
+      field("submit-order-btn").disabled = !form.dataset.orderVersion || computeTotals().belowMinOrder;
     }
-    lines.push("Приборы / палочки: на " + state.persons + " перс.");
-    lines.push("");
-    lines.push("Способ получения: " + totals.zone.name);
-    if (!totals.zone.isPickup && addrVal) {
-      lines.push("Адрес: " + addrVal);
-    }
-    if (nameVal) lines.push("Имя: " + nameVal);
-    if (phoneVal) lines.push("Телефон: " + phoneVal);
-    lines.push("Оплата: " + state.payment);
-    if (noteVal) lines.push("Комментарий: " + noteVal);
-    lines.push("");
-    const delivLine = totals.zone.isPickup
-      ? "Самовывоз (0 \u20BD)"
-      : totals.deliveryFee === 0
-      ? "Бесплатно"
-      : formatRub(totals.deliveryFee);
-    lines.push("Доставка: " + delivLine);
-    lines.push("Итого к оплате: " + formatRub(totals.grandTotal));
-    return lines.join("\n");
   }
 
   function renderCartUI() {
@@ -914,15 +986,18 @@
     const progressEl = document.getElementById("cart-delivery-progress");
     const upsellEl = document.getElementById("cart-upsell-box");
     const breakdownEl = document.getElementById("cart-breakdown");
-    const previewEl = document.getElementById("order-slip-preview");
+    const receipt = document.getElementById("order-receipt");
+    const submit = document.getElementById("submit-order-btn");
     const personsValEl = document.getElementById("persons-count-val");
 
     if (personsValEl) personsValEl.textContent = String(state.persons);
 
+    if (submit) submit.disabled = !filledEl?.dataset.orderVersion || totals.belowMinOrder || state.submitting;
+    if (receipt) receipt.hidden = !state.receipt;
     if (!listEl || !emptyEl || !filledEl) return;
 
     if (totals.totalItems === 0) {
-      emptyEl.hidden = false;
+      emptyEl.hidden = state.receipt;
       filledEl.hidden = true;
       return;
     }
@@ -973,32 +1048,23 @@
     }
 
     if (upsellEl) {
-      const upsell = !totals.zone.isPickup ? findSmartUpsell(totals.remainingForFree) : null;
+      const picked = new Set(state.cart.map(({ dishId }) => dishId));
+      const upsell = !totals.zone.isPickup && !totals.belowMinOrder
+        ? pickDeliveryExtra(allDishes, totals.remainingForFree, picked)
+        : undefined;
+      upsellEl.hidden = !upsell;
+      upsellEl.innerHTML = upsell
+        ? '<div class="upsell-row"><div class="upsell-text"><strong>Доставка станет бесплатной</strong><span>Добавьте ' +
+          escapeHtml(upsell.name) + '</span></div><button type="button" class="btn-upsell" data-upsell-id="' +
+          escapeAttr(upsell.id) + '" aria-label="' + escapeAttr("Добавить: " + upsell.name + " за " + formatRub(upsell.price)) +
+          '">+ ' + formatRub(upsell.price) + '</button></div>'
+        : "";
       if (upsell) {
-        upsellEl.hidden = false;
-        upsellEl.innerHTML =
-          '<div class="upsell-row">' +
-          '<div class="upsell-text">Вместо оплаты доставки добавьте <strong>' +
-          escapeHtml(upsell.name) +
-          "</strong> (" +
-          upsell.grams +
-          " г)</div>" +
-          '<button type="button" class="btn-upsell" data-upsell-id="' +
-          upsell.id +
-          '">+ ' +
-          formatRub(upsell.price) +
-          "</button>" +
-          "</div>";
-        const uBtn = upsellEl.querySelector("[data-upsell-id]");
-        if (uBtn) {
-          uBtn.addEventListener("click", () => {
-            const fullDish = getAllSearchableItems().find((x) => x.id === upsell.id);
-            if (fullDish) addDishToCart(fullDish);
-          });
-        }
-      } else {
-        upsellEl.hidden = true;
-        upsellEl.innerHTML = "";
+        upsellEl.querySelector("[data-upsell-id]")?.addEventListener("click", () => {
+          const wasFocused = document.activeElement?.matches(":focus-visible");
+          addDishToCart(upsell);
+          if (wasFocused) document.querySelector("[data-close-cart]")?.focus({ preventScroll: true });
+        });
       }
     }
 
@@ -1067,15 +1133,14 @@
         : formatRub(totals.deliveryFee);
       rows += '<div class="sum-row"><span>Доставка</span><span class="num">' + delivText + "</span></div>";
       rows +=
-        '<div class="sum-row is-total"><span>Итого к оплате</span><span class="num">' +
+        '<div class="sum-row is-total"><span>' +
+        (totals.belowMinOrder ? "Сумма без доставки" : "Итого к оплате") +
+        '</span><span class="num">' +
         formatRub(totals.grandTotal) +
         "</span></div>";
       breakdownEl.innerHTML = rows;
     }
 
-    if (previewEl) {
-      previewEl.textContent = buildOrderText();
-    }
   }
 
   function renderAll() {
@@ -1104,11 +1169,13 @@
     function openCart() {
       if (!dialog) return;
       renderCartUI();
+      if (dialog.hasAttribute("open")) return;
       if (typeof dialog.showModal === "function") {
-        if (!dialog.open) dialog.showModal();
+        dialog.showModal();
       } else {
         dialog.setAttribute("open", "");
       }
+      analyticsGoal("open_cart");
     }
 
     function closeCart() {
@@ -1162,6 +1229,7 @@
     });
 
     document.getElementById("clear-cart-btn")?.addEventListener("click", () => {
+      if (state.submitting) return;
       state.cart = [];
       saveState();
       renderAll();
@@ -1175,58 +1243,7 @@
       });
     }
 
-    ["order-name", "order-phone", "order-address", "order-comment"].forEach((id) => {
-      document.getElementById(id)?.addEventListener("input", () => {
-        const previewEl = document.getElementById("order-slip-preview");
-        if (previewEl) previewEl.textContent = buildOrderText();
-      });
-    });
-
-    // Кнопка 1: Скопировать готовый бланк заказа и открыть сообщение ВК
-    const vkOrderBtn = document.getElementById("send-vk-order-btn");
-    const statusBox = document.getElementById("order-action-feedback");
-    if (vkOrderBtn) {
-      vkOrderBtn.addEventListener("click", async () => {
-        const text = buildOrderText();
-        let copied = false;
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(text);
-            copied = true;
-          }
-        } catch (_) {}
-        if (statusBox) {
-          statusBox.textContent = copied
-            ? "Текст заказа скопирован в буфер: вставьте его в открывшемся диалоге ВК и отправьте оператору."
-            : "Скопируйте карточку заказа выше и вставьте в диалог группы ВК.";
-        }
-        window.open(DATA.meta.vkMessageUrl, "_blank", "noopener");
-      });
-    }
-
-    // Кнопка 2: Поделиться заказом / скопировать для мессенджера
-    const shareBtn = document.getElementById("share-order-btn");
-    if (shareBtn) {
-      shareBtn.addEventListener("click", async () => {
-        const text = buildOrderText();
-        if (navigator.share) {
-          try {
-            await navigator.share({
-              title: "Заказ в Японо-Итальяно (Элиста)",
-              text
-            });
-            return;
-          } catch (_) {}
-        }
-        try {
-          await navigator.clipboard.writeText(text);
-          if (statusBox) {
-            statusBox.textContent =
-              "Бланк заказа скопирован: отправьте его оператору или друзьям в любой мессенджер.";
-          }
-        } catch (_) {}
-      });
-    }
+    document.getElementById("cart-filled-box")?.addEventListener("submit", submitOrder);
 
     // Быстрый переход к пустому меню из пустой корзины
     document.getElementById("empty-go-menu-btn")?.addEventListener("click", () => {
@@ -1236,11 +1253,16 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    renderLiveHoursStatus();
     bindZoneSelectors();
     initIsoBench();
+    bindContactDraft();
     initDrawerAndControls();
     renderAll();
+    renderLiveHoursStatus();
+    window.setInterval(renderLiveHoursStatus, 15000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) renderLiveHoursStatus();
+    });
   });
 
   // Мост для добавления пиццы прямо из 3D-студии в реальную корзину
@@ -1255,6 +1277,7 @@
     const dialog = document.getElementById("cart-drawer");
     if (dialog && typeof dialog.showModal === "function" && !dialog.open) {
       dialog.showModal();
+      analyticsGoal("open_cart");
     }
   };
 })();

@@ -1,0 +1,25 @@
+---
+import PublicationPage from '../components/PublicationPage.astro';
+import { boxQrUrl, publicationSettings } from '../lib/publication';
+const target = boxQrUrl(publicationSettings());
+---
+<PublicationPage title="QR-код для коробок" lead="Наклейка со ссылкой на меню «Японо-Итальяно». Подходит для коробки пиццы или вкладыша к заказу." active="/qr" utility>
+  {target ? <div class="qr-desk">
+    <figure class="print-sheet">
+      <figcaption><strong>Японо-Итальяно</strong><span>Элиста · Меню и заказ</span></figcaption>
+      <img src="/qr.svg" alt="QR-код со ссылкой на меню кафе" width="174" height="174" />
+    </figure>
+    <section class="qr-controls no-print" aria-label="Действия печати">
+      <h2>Перед печатью</h2>
+      <p>Белое поле вокруг кода должно остаться целым. Печатайте в масштабе 100% и проверьте одну наклейку камерой телефона перед тиражом.</p>
+      <div class="pub-actions">
+        <button id="qr-print" class="pub-button" type="button">Распечатать</button>
+        <a class="pub-button pub-button-alt" href="/qr.svg" download="yapono-italyano-qr.svg">Скачать SVG</a>
+      </div>
+      <a class="qr-target" href={target}>Проверить ссылку QR <span>{target}</span></a>
+    </section>
+  </div> : <p class="pub-note no-print" role="status">Домен и реквизиты для заказов ещё не утверждены. QR для печати недоступен.</p>}
+</PublicationPage>
+<script>
+  document.getElementById('qr-print')?.addEventListener('click', () => window.print());
+</script>
